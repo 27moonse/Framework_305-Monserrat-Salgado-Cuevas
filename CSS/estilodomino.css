@@ -1,0 +1,15 @@
+.ficha {
+    width: 160px;
+    padding: 12px;
+    border: 12px solid rgb(179, 137, 137);
+    margin-bottom: 12px;
+    background-color: rgb(255, 255, 255);
+    text-align: center;
+    font-size: 50px;
+}
+
+.destacada {
+    position: relative;
+    top: 8px;
+    left: 30px;
+}

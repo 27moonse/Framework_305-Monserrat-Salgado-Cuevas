@@ -1,0 +1,686 @@
+.tablero {
+    width: 405px;/*Ancho*/
+    height: 405px;/*Alto*/
+    border: 2px solid rgb(0, 0, 0);
+    position: relative;
+}
+
+.casilla1 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 0px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla2 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 50px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla3 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 100px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla4 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 150px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla5 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 200px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla6 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 250px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla7 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 300px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla8 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 350px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla9 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 0px;
+    top: 300px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla10 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 50px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla11 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 100px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla13 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 150px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla14 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 200px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla15 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 250px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla16 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 300px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla17 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 350px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla18 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 0px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla19 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 50px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla20 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 100px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla21 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 150px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla22 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 200px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla23 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 250px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla24 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 300px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla23 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 350px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla23 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 0px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla24 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 50px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla25 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 100px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla26 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 150px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla26 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 200px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla28 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 250px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla29 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 300px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla30 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 350px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla1 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 0px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla2 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 50px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla3 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 100px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla4 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 150px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla5 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 200px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla6 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 250px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla7 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 300px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla8 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 350px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla9 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 0px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla10 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 50px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla11 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 100px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla13 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 150px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla14 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 200px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla15 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 250px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla16 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 300px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla17 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 350px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla18 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 0px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla19 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 50px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla20 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 100px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla21 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 150px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla22 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 200px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla23 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 250px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla24 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 300px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla23 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 350px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla23 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 0px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla24 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 50px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla25 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 100px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla26 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 150px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla26 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 200px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla28 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 250px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla29 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 300px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla30 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 350px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla1 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 0px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla2 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 50px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.casilla3 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 100px;
+    top: 352px;
+    position: absolute;
+    background-color: #000000;
+}
+
+.casilla4 {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgb(0, 0, 0);
+    left: 150px;
+    top: 352px;
+    position: absolute;
+    background-color: #ffffff;
+}

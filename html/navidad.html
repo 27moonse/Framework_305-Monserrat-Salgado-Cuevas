@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket Flora 8-Bit | Ramo Pixel Art</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    :root {
+      --shell-bg: #e2e8f0;
+      --shell-shadow: #94a3b8;
+      --bezel-bg: #334155;
+      --screen-bg: #1e1b2e;
+      --pixel-rose: #f43f5e;
+      --pixel-rose-light: #fda4af;
+      --pixel-rose-dark: #9f1239;
+      --pixel-leaf: #22c55e;
+      --pixel-leaf-dark: #15803d;
+      --pixel-wrap: #f59e0b;
+      --pixel-wrap-dark: #b45309;
+      --ui-text: #f8fafc;
+    }
+
+    /* Paleta Game Boy Clásica */
+    body.pal-gameboy {
+      --screen-bg: #9bbc0f;
+      --pixel-rose: #0f380f;
+      --pixel-rose-light: #8bac0f;
+      --pixel-rose-dark: #0f380f;
+      --pixel-leaf: #306230;
+      --pixel-leaf-dark: #0f380f;
+      --pixel-wrap: #306230;
+      --pixel-wrap-dark: #0f380f;
+      --ui-text: #0f380f;
+    }
+
+    /* Paleta Sakura Pastel */
+    body.pal-sakura {
+      --screen-bg: #fff1f2;
+      --pixel-rose: #ec4899;
+      --pixel-rose-light: #fbcfe8;
+      --pixel-rose-dark: #9d174d;
+      --pixel-leaf: #34d399;
+      --pixel-leaf-dark: #059669;
+      --pixel-wrap: #a78bfa;
+      --pixel-wrap-dark: #6d28d9;
+      --ui-text: #831843;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: repeating-linear-gradient(
+        45deg,
+        #0f172a 0px,
+        #0f172a 20px,
+        #1e293b 20px,
+        #1e293b 40px
+      );
+      font-family: 'Press Start 2P', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    /* Carcasa de Consola Retro */
+    .console-body {
+      width: min(430px, 95vw);
+      background: var(--shell-bg);
+      border-radius: 24px 24px 68px 24px;
+      padding: 24px 22px 34px;
+      box-shadow:
+        inset 4px 4px 0px #ffffff,
+        inset -6px -6px 0px var(--shell-shadow),
+        0 24px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Marco de la pantalla */
+    .screen-bezel {
+      background: var(--bezel-bg);
+      border-radius: 16px 16px 42px 16px;
+      padding: 16px 18px 22px;
+      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .bezel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.55rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .battery-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #ef4444;
+      margin-right: 5px;
+    }
+
+    /* Pantalla LCD Pixelada */
+    .lcd-screen {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      background: var(--screen-bg);
+      border: 4px solid #0f172a;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      transition: background 0.3s ease;
+    }
+
+    /* Líneas de escaneo retro (Scanlines) */
+    .lcd-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.08) 0px,
+        rgba(0, 0, 0, 0.08) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      color: var(--ui-text);
+      z-index: 5;
+    }
+
+    /* Lienzo de Pixel Art */
+    .pixel-stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    svg.pixel-art {
+      width: 210px;
+      height: 210px;
+      shape-rendering: crispEdges;
+      animation: pixelBob 1.2s steps(2, end) infinite;
+    }
+
+    @keyframes pixelBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Cuadro de diálogo RPG inferior */
+    .rpg-box {
+      background: rgba(0, 0, 0, 0.18);
+      border: 2px solid var(--ui-text);
+      padding: 8px 10px;
+      font-size: 0.58rem;
+      line-height: 1.5;
+      color: var(--ui-text);
+      z-index: 5;
+      min-height: 44px;
+    }
+
+    /* Marca de la consola */
+    .brand-label {
+      font-size: 0.72rem;
+      color: #475569;
+      letter-spacing: 2px;
+      padding-left: 4px;
+    }
+
+    /* Controles físicos de la consola */
+    .controls-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 10px;
+    }
+
+    /* Cruceta (D-Pad) */
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 32px);
+      grid-template-rows: repeat(3, 32px);
+    }
+
+    .dpad-btn {
+      background: #1e293b;
+      border: none;
+      color: #94a3b8;
+      font-family: inherit;
+      font-size: 0.7rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0f172a;
+    }
+
+    .dpad-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0f172a;
+    }
+
+    .dpad-up { grid-column: 2; grid-row: 1; border-radius: 6px 6px 0 0; }
+    .dpad-left { grid-column: 1; grid-row: 2; border-radius: 6px 0 0 6px; }
+    .dpad-center { grid-column: 2; grid-row: 2; background: #1e293b; box-shadow: none; pointer-events: none; }
+    .dpad-right { grid-column: 3; grid-row: 2; border-radius: 0 6px 6px 0; }
+    .dpad-down { grid-column: 2; grid-row: 3; border-radius: 0 0 6px 6px; }
+
+    /* Botones A y B */
+    .ab-buttons {
+      display: flex;
+      gap: 14px;
+      transform: rotate(-18deg);
+    }
+
+    .round-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: #be123c;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.35),
+        0 5px 0 #881337;
+    }
+
+    .round-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #881337;
+    }
+
+    .btn-legend {
+      display: flex;
+      justify-content: space-around;
+      font-size: 0.52rem;
+      color: #475569;
+      margin-top: -6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="console-body">
+    <div class="screen-bezel">
+      <div class="bezel-header">
+        <span><i class="battery-dot"></i>BATTERY</span>
+        <span>PIXEL FLORA COLOR</span>
+      </div>
+
+      <div class="lcd-screen">
+        <div class="hud-top">
+          <span id="stage-counter">LV.05 COMPLETO</span>
+          <span id="palette-name">ARCADE</span>
+        </div>
+
+        <div class="pixel-stage">
+          <!-- Ramo de Rosas construido en cuadrícula Pixel Art 24x24 -->
+          <svg class="pixel-art" viewBox="0 0 24 24" id="pixel-svg">
+            <!-- Papel envoltorio trasero -->
+            <g class="layer-wrap">
+              <rect x="6" y="10" width="12" height="5" fill="var(--pixel-wrap)" />
+              <rect x="7" y="15" width="10" height="3" fill="var(--pixel-wrap)" />
+              <rect x="9" y="18" width="6" height="3" fill="var(--pixel-wrap-dark)" />
+              <rect x="10" y="21" width="4" height="2" fill="var(--pixel-wrap-dark)" />
+            </g>
+
+            <!-- Hojas verdes en píxeles -->
+            <g class="layer-leaves">
+              <rect x="4" y="8" width="3" height="2" fill="var(--pixel-leaf)" />
+              <rect x="17" y="8" width="3" height="2" fill="var(--pixel-leaf)" />
+              <rect x="8" y="3" width="2" height="2" fill="var(--pixel-leaf)" />
+              <rect x="14" y="3" width="2" height="2" fill="var(--pixel-leaf)" />
+              <rect x="5" y="11" width="2" height="2" fill="var(--pixel-leaf-dark)" />
+              <rect x="17" y="11" width="2" height="2" fill="var(--pixel-leaf-dark)" />
+            </g>
+
+            <!-- Rosa 1 (Superior Central) -->
+            <g class="rose-sprite" data-step="1">
+              <rect x="10" y="3" width="4" height="4" fill="var(--pixel-rose)" />
+              <rect x="11" y="4" width="2" height="2" fill="var(--pixel-rose-light)" />
+              <rect x="10" y="6" width="4" height="1" fill="var(--pixel-rose-dark)" />
+            </g>
+
+            <!-- Rosa 2 (Izquierda Alta) -->
+            <g class="rose-sprite" data-step="2">
+              <rect x="6" y="5" width="4" height="4" fill="var(--pixel-rose)" />
+              <rect x="7" y="6" width="2" height="2" fill="var(--pixel-rose-light)" />
+              <rect x="6" y="8" width="4" height="1" fill="var(--pixel-rose-dark)" />
+            </g>
+
+            <!-- Rosa 3 (Derecha Alta) -->
+            <g class="rose-sprite" data-step="3">
+              <rect x="14" y="5" width="4" height="4" fill="var(--pixel-rose)" />
+              <rect x="15" y="6" width="2" height="2" fill="var(--pixel-rose-light)" />
+              <rect x="14" y="8" width="4" height="1" fill="var(--pixel-rose-dark)" />
+            </g>
+
+            <!-- Rosa 4 (Centro Frontal) -->
+            <g class="rose-sprite" data-step="4">
+              <rect x="10" y="8" width="4" height="4" fill="var(--pixel-rose)" />
+              <rect x="11" y="9" width="2" height="2" fill="var(--pixel-rose-light)" />
+              <rect x="10" y="11" width="4" height="1" fill="var(--pixel-rose-dark)" />
+            </g>
+
+            <!-- Rosa 5 y 6 (Laterales Inferiores) -->
+            <g class="rose-sprite" data-step="5">
+              <rect x="6" y="10" width="4" height="4" fill="var(--pixel-rose)" />
+              <rect x="7" y="11" width="2" height="2" fill="var(--pixel-rose-light)" />
+              <rect x="14" y="10" width="4" height="4" fill="var(--pixel-rose)" />
+              <rect x="15" y="11" width="2" height="2" fill="var(--pixel-rose-light)" />
+            </g>
+
+            <!-- Moño frontal pixelado -->
+            <g class="layer-ribbon">
+              <rect x="9" y="16" width="6" height="2" fill="var(--pixel-rose-light)" />
+              <rect x="11" y="16" width="2" height="2" fill="var(--pixel-rose)" />
+              <rect x="10" y="18" width="1" height="2" fill="var(--pixel-rose-light)" />
+              <rect x="13" y="18" width="1" height="2" fill="var(--pixel-rose-light)" />
+            </g>
+
+            <!-- Destellos 8-bit animados -->
+            <g id="pixel-sparkles" fill="var(--ui-text)">
+              <rect x="3" y="4" width="1" height="1" />
+              <rect x="20" y="6" width="1" height="1" />
+              <rect x="4" y="15" width="1" height="1" />
+              <rect x="19" y="14" width="1" height="1" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="rpg-box" id="dialog-text">
+          > ¡Has obtenido un RAMO DE ROSAS 8-BIT! Pulsa [A] o [B].
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-label">NINTEN-FLORA™</div>
+
+    <div class="controls-area">
+      <!-- Cruceta para cambiar colores -->
+      <div class="dpad">
+        <button class="dpad-btn dpad-up" id="btn-pal-prev" title="Cambiar Paleta">▲</button>
+        <button class="dpad-btn dpad-left" id="btn-less" title="Quitar Rosa">◀</button>
+        <div class="dpad-center"></div>
+        <button class="dpad-btn dpad-right" id="btn-more" title="Añadir Rosa">▶</button>
+        <button class="dpad-btn dpad-down" id="btn-pal-next" title="Cambiar Paleta">▼</button>
+      </div>
+
+      <!-- Botones A y B -->
+      <div class="ab-buttons">
+        <button class="round-btn" id="btn-b" title="Reiniciar / Cultivo">B</button>
+        <button class="round-btn" id="btn-a" title="Florecer y Melodía">A</button>
+      </div>
+    </div>
+
+    <div class="btn-legend">
+      <span>▲▼ COLOR • ◀▶ FLORES</span>
+      <span>[B] CULTIVAR • [A] MELODÍA</span>
+    </div>
+  </div>
+
+  <script>
+    const sprites = document.querySelectorAll('.rose-sprite');
+    const dialogText = document.getElementById('dialog-text');
+    const stageCounter = document.getElementById('stage-counter');
+    const paletteName = document.getElementById('palette-name');
+    const sparkles = document.getElementById('pixel-sparkles');
+
+    const palettes = [
+      { id: 'arcade', label: 'ARCADE', cls: '' },
+      { id: 'gameboy', label: 'DMG-89', cls: 'pal-gameboy' },
+      { id: 'sakura', label: 'SAKURA', cls: 'pal-sakura' }
+    ];
+
+    const messages = [
+      '> Ramo vacio. Pulsa [▶] o [B] para plantar rosas.',
+      '> LV.01: Brote inicial de rosa pixelada.',
+      '> LV.02: Dos rosas brillan en la pantalla.',
+      '> LV.03: ¡El ramo empieza a tomar forma!',
+      '> LV.04: Casi listo. Aroma digital al 80%.',
+      '> LV.05: ¡RAMO COMPLETO! +999 Carisma.'
+    ];
+
+    let currentLevel = 5;
+    let paletteIndex = 0;
+
+    // Parpadeo de destellos 8-bit
+    setInterval(() => {
+      sparkles.style.opacity = sparkles.style.opacity === '0' ? '1' : '0';
+    }, 550);
+
+    // Sonido Chiptune (8-Bit) con Tone.js
+    async function play8BitSound(notes = ['C5', 'E5', 'G5', 'C6']) {
+      try {
+        await Tone.start();
+        const synth = new Tone.Synth({
+          oscillator: { type: 'square' },
+          envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.1 }
+        }).toDestination();
+        synth.volume.value = -14;
+
+        const now = Tone.now();
+        notes.forEach((n, i) => {
+          synth.triggerAttackRelease(n, '0.1', now + i * 0.09);
+        });
+      } catch (e) {}
+    }
+
+    function renderBouquet() {
+      sprites.forEach(s => {
+        const step = Number(s.dataset.step);
+        s.style.display = step <= currentLevel ? 'block' : 'none';
+      });
+      stageCounter.textContent = `LV.0${currentLevel} ${currentLevel === 5 ? 'COMPLETO' : 'EN CURSO'}`;
+      dialogText.textContent = messages[currentLevel];
+    }
+
+    function cyclePalette(dir) {
+      paletteIndex = (paletteIndex + dir + palettes.length) % palettes.length;
+      const p = palettes[paletteIndex];
+      document.body.classList.remove('pal-gameboy', 'pal-sakura');
+      if (p.cls) document.body.classList.add(p.cls);
+      paletteName.textContent = p.label;
+      play8BitSound(['A5', 'E6']);
+    }
+
+    document.getElementById('btn-pal-prev').addEventListener('click', () => cyclePalette(-1));
+    document.getElementById('btn-pal-next').addEventListener('click', () => cyclePalette(1));
+
+    document.getElementById('btn-more').addEventListener('click', () => {
+      if (currentLevel < 5) {
+        currentLevel++;
+        renderBouquet();
+        play8BitSound(['E5', 'G5']);
+      }
+    });
+
+    document.getElementById('btn-less').addEventListener('click', () => {
+      if (currentLevel > 0) {
+        currentLevel--;
+        renderBouquet();
+        play8BitSound(['G4', 'E4']);
+      }
+    });
+
+    // Botón B: avanza el cultivo cíclicamente
+    document.getElementById('btn-b').addEventListener('click', () => {
+      currentLevel = currentLevel >= 5 ? 1 : currentLevel + 1;
+      renderBouquet();
+      play8BitSound(['C5', 'G5']);
+    });
+
+    // Botón A: fanfarria 8-bit
+    document.getElementById('btn-a').addEventListener('click', () => {
+      dialogText.textContent = '> ♪ ¡Melodia floral 8-bit activada! ♥';
+      play8BitSound(['E5', 'G5', 'B5', 'E6', 'B5', 'E6']);
+    });
+  </script>
+</body>
+</html>
